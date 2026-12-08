@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <style>
+/* =========================
+   Reset
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   Body
+========================= */
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding-top: 40px;
+
+    font-family: Arial, sans-serif;
+
+    background: #0f172a;
+
+    color: #f8fafc;
+}
+
+
+/* =========================
+   Heading
+========================= */
+
+h1 {
+    font-size: 4rem;
+    font-weight: 800;
+
+    margin-bottom: 30px;
+
+    letter-spacing: 2px;
+
+    text-align: center;
+
+    color: #f8fafc;
+
+    text-shadow:
+        0 0 15px rgba(255, 255, 255, 0.15);
+}
+
+
+/* =========================
+   Choice Buttons
+========================= */
+
+.choices {
+    display: flex;
+
+    gap: 35px;
+
+    margin-bottom: 30px;
+}
+
+
+.choices button {
+    width: 150px;
+    height: 150px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: #1e293b;
+
+    font-size: 5rem;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.35);
+
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* =========================
+   Button Hover
+========================= */
+
+.choices button:hover {
+    background: #334155;
+
+    transform: translateY(-10px) scale(1.05);
+
+    box-shadow:
+        0 20px 35px rgba(0, 0, 0, 0.45);
+}
+
+
+/* =========================
+   Button Click
+========================= */
+
+.choices button:active {
+    transform: scale(0.95);
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================
+   Player / Computer Display
+========================= */
+
+#playerDisplay,
+#computerDisplay {
+    width: 700px;
+
+    padding: 18px 25px;
+
+    margin-bottom: 15px;
+
+    border-radius: 15px;
+
+    background: #1e293b;
+
+    font-size: 2.5rem;
+
+    font-weight: 600;
+
+    text-align: center;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+
+/* =========================
+   Result
+========================= */
+
+#resultDisplay {
+    min-height: 100px;
+
+    margin-top: 20px;
+    margin-bottom: 30px;
+
+    font-size: 4rem;
+
+    font-weight: 800;
+
+    text-align: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* =========================
+   Result Colors
+========================= */
+
+.greentext , #playerScoreDisplay {
+    color: #22c55e !important;
+
+    text-shadow:
+        0 0 20px rgba(34, 197, 94, 0.4);
+}
+
+
+.redtext , #computerScoreDisplay {
+    color: #ef4444 !important;
+
+    text-shadow:
+        0 0 20px rgba(239, 68, 68, 0.4);
+}
+
+
+/* =========================
+   Score Section
+========================= */
+
+.scoreDisplay {
+    width: 500px;
+
+    padding: 20px 30px;
+
+    margin-bottom: 15px;
+
+    border-radius: 15px;
+
+    background: #1e293b;
+
+    font-size: 2rem;
+
+    font-weight: 700;
+
+    text-align: center;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================
+   Player Score
+========================= */
+
+#playerScoreDisplay {
+    font-size: 2.5rem;
+
+    font-weight: 800;
+}
+
+
+/* =========================
+   Computer Score
+========================= */
+
+#computerScoreDisplay {
+    font-size: 2.5rem;
+
+    font-weight: 800;
+}
+
+
+/* =========================
+   Score Hover
+========================= */
+
+.scoreDisplay:hover {
+    transform: translateY(-3px);
+
+    transition: transform 0.2s ease;
+}
+    </style>
+</head>
+<body>
+    
+    <h1>Rock - Paper - Scissors</h1>
+    <div class="choices">
+        <button onclick="playgame('rock')">👊</button>
+        <button onclick="playgame('paper')">🤚</button>
+        <button onclick="playgame('scissors')">✌️</button>
+    </div>
+
+    <div id="playerDisplay">Player: </div>
+    <div id="computerDisplay">Computer: </div>
+    <div id="resultDisplay"></div>
+
+    <div class="scoreDisplay">Player Score: 
+        <span id="playerScoreDisplay">0</span>
+    </div>
+    <div class="scoreDisplay">Computer Score: 
+    <span id="computerScoreDisplay">0</span>
+    </div>
+
+<script src="/Day7/rockpaperscissors.js">
+
+</script>
+</body>
+</html>
